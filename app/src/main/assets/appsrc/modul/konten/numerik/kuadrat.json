@@ -1,0 +1,126 @@
+{
+ "tldr": [
+  "Kuadrat bilangan berakhiran 5: hitung **n × (n + 1)**, lalu tulis **25** di belakangnya.",
+  "Dekat 50 atau 100, pakai pola (a ± b)² = a² ± 2ab + b².",
+  "Kuadrat sering dipakai di soal kuadrat sempurna dan akar."
+ ],
+ "intro": "Mengkuadratkan angka besar terlihat berat, padahal ada pola pendek. Mulai dari bilangan berakhiran 5.",
+ "tables": [
+  {
+   "title": "Kuadrat bilangan berakhiran 5",
+   "head": [
+    "Bilangan",
+    "n × (n+1)",
+    "Hasil"
+   ],
+   "highlight_rows": [
+    2
+   ],
+   "rows": [
+    [
+     "15²",
+     "1 × 2 = 2",
+     "225"
+    ],
+    [
+     "25²",
+     "2 × 3 = 6",
+     "625"
+    ],
+    [
+     "35²",
+     "3 × 4 = 12",
+     "1.225"
+    ],
+    [
+     "45²",
+     "4 × 5 = 20",
+     "2.025"
+    ],
+    [
+     "55²",
+     "5 × 6 = 30",
+     "3.025"
+    ],
+    [
+     "65²",
+     "6 × 7 = 42",
+     "4.225"
+    ],
+    [
+     "75²",
+     "7 × 8 = 56",
+     "5.625"
+    ],
+    [
+     "85²",
+     "8 × 9 = 72",
+     "7.225"
+    ],
+    [
+     "95²",
+     "9 × 10 = 90",
+     "9.025"
+    ]
+   ],
+   "note": "Contoh 35²: 3 × 4 = 12, lalu tulis 25 → 1.225."
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Dekat 50:",
+   "text": "49² = 50² − 2 × 50 + 1 = 2.500 − 100 + 1 = 2.401."
+  },
+  {
+   "label": "Dekat 100:",
+   "text": "98² = 100² − 2 × 100 × 2 + 4 = 10.000 − 400 + 4 = 9.604."
+  },
+  {
+   "label": "Pecah puluhan dan satuan:",
+   "text": "21² = 20² + 2 × 20 + 1 = 441."
+  }
+ ],
+ "examples": [
+  {
+   "question": "105² = ...",
+   "steps": [
+    "n = 10, jadi 10 × 11 = 110.",
+    "Tulis 25 di belakang: **11.025**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "49² = ...",
+   "steps": [
+    "49 = 50 − 1, jadi 50² − 2 × 50 + 1.",
+    "2.500 − 100 + 1 = **2.401**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "21² = ...",
+   "steps": [
+    "21 = 20 + 1.",
+    "400 + 40 + 1 = **441**."
+   ],
+   "tip": ""
+  }
+ ],
+ "practice": [
+  {
+   "question": "55² = ...",
+   "answer": "3.025",
+   "explain": "5 × 6 = 30, tulis 25 → 3.025."
+  },
+  {
+   "question": "99² = ...",
+   "answer": "9.801",
+   "explain": "10.000 − 200 + 1 = 9.801."
+  },
+  {
+   "question": "32² = ...",
+   "answer": "1.024",
+   "explain": "900 + 2 × 30 × 2 + 4 = 900 + 120 + 4 = 1.024."
+  }
+ ]
+}

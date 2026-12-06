@@ -1,0 +1,135 @@
+{
+ "id": "verbal",
+ "no": 2,
+ "kode": "CAT BKD · Modul 02",
+ "title": "TPA Verbal",
+ "desc": "Makna kata, analogi, pemahaman wacana, penalaran logis, dan penalaran analitis.",
+ "bab": [
+  {
+   "no": 1,
+   "title": "Makna kata: sinonim, antonim, dan kata baku",
+   "subs": [
+    {
+     "slug": "sinonim",
+     "title": "Sinonim"
+    },
+    {
+     "slug": "antonim",
+     "title": "Antonim"
+    },
+    {
+     "slug": "kata-baku",
+     "title": "Kata baku"
+    },
+    {
+     "slug": "imbuhan",
+     "title": "Imbuhan dan kata turunan"
+    },
+    {
+     "slug": "istilah",
+     "title": "Istilah dan kata serapan"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Analogi dan pengelompokan kata",
+   "subs": [
+    {
+     "slug": "analogi-kata",
+     "title": "Analogi kata"
+    },
+    {
+     "slug": "hubungan-kata",
+     "title": "Jenis hubungan dalam analogi"
+    },
+    {
+     "slug": "pengelompokan-kata",
+     "title": "Pengelompokan kata"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Pemahaman wacana",
+   "subs": [
+    {
+     "slug": "ide-pokok",
+     "title": "Ide pokok dan kalimat utama"
+    },
+    {
+     "slug": "kalimat-utama",
+     "title": "Letak kalimat utama"
+    },
+    {
+     "slug": "simpulan",
+     "title": "Menarik simpulan"
+    },
+    {
+     "slug": "tersirat",
+     "title": "Informasi tersirat"
+    },
+    {
+     "slug": "tujuan-penulis",
+     "title": "Tujuan penulis"
+    },
+    {
+     "slug": "urutan-kalimat",
+     "title": "Menyusun kalimat acak"
+    },
+    {
+     "slug": "kalimat-efektif",
+     "title": "Kalimat efektif"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Penalaran logis",
+   "subs": [
+    {
+     "slug": "silogisme",
+     "title": "Silogisme kategoris"
+    },
+    {
+     "slug": "silogisme-hipotetik",
+     "title": "Silogisme hipotetik"
+    },
+    {
+     "slug": "modus",
+     "title": "Modus ponens dan tollens"
+    },
+    {
+     "slug": "negasi",
+     "title": "Negasi pernyataan"
+    },
+    {
+     "slug": "kuantor",
+     "title": "Semua, sebagian, dan tidak ada"
+    },
+    {
+     "slug": "kontraposisi",
+     "title": "Implikasi dan kontraposisi"
+    },
+    {
+     "slug": "diagram-venn",
+     "title": "Diagram Venn untuk logika"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "title": "Penalaran analitis",
+   "subs": [
+    {
+     "slug": "penempatan",
+     "title": "Soal penempatan dan urutan"
+    },
+    {
+     "slug": "penjadwalan",
+     "title": "Soal penjadwalan"
+    }
+   ]
+  }
+ ]
+}

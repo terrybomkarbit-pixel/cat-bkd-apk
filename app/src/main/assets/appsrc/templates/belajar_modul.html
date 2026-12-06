@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ md.title }} • Kelas TPA</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"><link rel="stylesheet" href="/static/belajar.css"></head>
+<body>
+<header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Kelas TPA</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="bl-main">
+<a class="lesson-back" href="/belajar">← Semua modul TPA</a>
+<section class="lesson-hero" data-mid="{{ md.id }}" data-slugs="{{ md.slugs|join(',') }}"><span class="eyebrow">{{ md.kode }}</span><h1>{{ md.title }}</h1><p>{{ md.desc }}</p>
+<div class="bl-bar bl-bar-hero"><i></i></div><div class="lesson-progress"><span class="bl-pct">0/{{ md.total }} lesson · 0%</span></div></section>
+<p class="bl-label">Materi penting di modul ini (per bab):</p>
+{% for b in md.bab %}
+<a class="bl-bab" href="/belajar/{{ md.id }}/{{ b.subs[0].slug }}">
+<span class="bl-bab-no">{{ b.no }}</span>
+<span class="bl-bab-txt"><b>{{ b.title }}</b><small>{{ b.subs[0].title }}</small></span>
+<span class="bl-chip bl-count" data-mid="{{ md.id }}" data-slugs="{{ b.slugs|join(',') }}">0/{{ b.subs|length }}</span></a>
+{% endfor %}
+<a class="bl-start" id="bl-start" href="/belajar/{{ md.id }}/{{ md.slugs[0] }}" data-mid="{{ md.id }}" data-slugs="{{ md.slugs|join(',') }}">Mulai baca →</a>
+</main>
+<script src="/static/belajar.js"></script></body></html>

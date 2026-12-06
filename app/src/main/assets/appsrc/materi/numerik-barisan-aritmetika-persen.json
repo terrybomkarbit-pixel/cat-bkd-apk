@@ -1,0 +1,108 @@
+{
+  "slug": "numerik-barisan-aritmetika-persen",
+  "category": "TIU",
+  "topic": "Numerik",
+  "title": "Barisan Aritmetika & Persen Cepat",
+  "subtitle": "Dua pola yang paling sering muncul di soal Numerik bank soalmu.",
+  "bank": {"subkategori": "Numerik", "pola": "barisan aritmetika"},
+  "tldr": [
+    "Barisan aritmetika = angka naik (atau turun) dengan **beda tetap**. Suku ke-n = **a + (n − 1) × b**.",
+    "Suku ke-5 = a + **4**b, suku ke-6 = a + **5**b. Jumlah beda yang ditambah selalu **n − 1**, bukan n.",
+    "x% dari y: pecah jadi 10%, 5%, 25%, lalu jumlahkan. Soal tentang yang **lulus/sisa**? Kurangkan dari total."
+  ],
+  "intro": "Soal numerik di TIU tidak boleh memakai kalkulator. Kuncinya bukan menghafal rumus panjang, tapi **memecah hitungan jadi langkah pendek** yang bisa dikerjakan di kepala. Di bank soalmu, hampir semua soal Numerik meminta satu hal: mencari suku ke-5 atau ke-6 dari barisan aritmetika. Sisanya soal persen.",
+  "tables": [
+    {
+      "title": "Berapa kali beda ditambahkan?",
+      "head": ["Suku ke-", "Tambah beda", "Rumus"],
+      "highlight_rows": [3, 4],
+      "rows": [
+        ["U1", "0 kali", "a"],
+        ["U2", "1 kali", "a + b"],
+        ["U3", "2 kali", "a + 2b"],
+        ["U5", "4 kali", "a + 4b"],
+        ["U6", "5 kali", "a + 5b"]
+      ],
+      "note": "Pola: angka di depan b selalu n − 1. Bayangkan tangga: suku pertama ada di lantai dasar, jadi untuk sampai suku ke-5 kamu hanya naik 4 anak tangga."
+    },
+    {
+      "title": "Persen yang sering muncul",
+      "head": ["Persen", "Pecahan", "Cara cepat (contoh 120)"],
+      "highlight_rows": [],
+      "rows": [
+        ["10%", "1/10", "bagi 10 → 12"],
+        ["5%", "1/20", "setengah dari 10% → 6"],
+        ["15%", "10% + 5%", "12 + 6 → 18"],
+        ["20%", "1/5", "bagi 5 → 24"],
+        ["25%", "1/4", "bagi 4 → 30"],
+        ["50%", "1/2", "bagi 2 → 60"]
+      ],
+      "note": ""
+    }
+  ],
+  "tricks_title": "Trik hitung yang sering dipakai:",
+  "tricks": [
+    {"label": "Hitung anak tangga dulu:", "text": "tulis n − 1 sebelum menghitung apa pun. Suku ke-5 → 4 kali, suku ke-6 → 5 kali."},
+    {"label": "Kali 5:", "text": "kalikan 10, lalu bagi 2. Contoh: 5 × 9 = 90 ÷ 2 = 45."},
+    {"label": "Kali 4:", "text": "gandakan dua kali. Contoh: 4 × 7 → 7 jadi 14, lalu 14 jadi 28."},
+    {"label": "Bulatkan lalu koreksi:", "text": "38 + 28 → 40 + 28 = 68, kurangi 2 yang tadi kelebihan = 66."},
+    {"label": "Persen sisa:", "text": "kalau 15% tidak lulus, yang lulus adalah 85%. Hitung salah satu saja, jangan keduanya."}
+  ],
+  "examples": [
+    {
+      "question": "Barisan aritmetika dengan suku pertama 23 dan beda 8. Suku ke-5 = ...",
+      "steps": [
+        "Berapa kali menambah beda? n − 1 = 5 − 1 = **4 kali**.",
+        "Hitung 4 × 8 = 32 (gandakan dua kali: 8 → 16 → 32).",
+        "Tambahkan ke suku pertama: 23 + 32 = **55**."
+      ],
+      "tip": "Cek jebakan: 63 muncul kalau kamu menambah 5 kali (23 + 40). 47 muncul kalau hanya 3 kali (23 + 24)."
+    },
+    {
+      "question": "Suku pertama 48, beda 10. Suku ke-5 = ...",
+      "steps": [
+        "Tambah beda 4 kali: 4 × 10 = 40.",
+        "Beda 10 cukup mengubah angka puluhan: 48 + 40 = **88**."
+      ],
+      "tip": ""
+    },
+    {
+      "question": "Suku pertama 12, beda 9. Suku ke-6 = ...",
+      "steps": [
+        "Suku ke-6 → tambah beda n − 1 = **5 kali**.",
+        "Kali 5: 9 × 10 = 90, lalu 90 ÷ 2 = 45.",
+        "12 + 45 = **57**."
+      ],
+      "tip": "Jebakan di opsi: 66 (menambah 6 kali), 48 (hanya 4 kali), dan 72 (6 × 12, suku pertama dikali nomor suku)."
+    },
+    {
+      "question": "Suku pertama 38, beda 7. Suku ke-5 = ...",
+      "steps": [
+        "Tambah beda 4 kali: 4 × 7 = 28.",
+        "Bulatkan 38 menjadi 40: 40 + 28 = 68.",
+        "Koreksi kelebihan 2: 68 − 2 = **66**."
+      ],
+      "tip": "Kalau opsinya berjauhan, cukup perkirakan 40 + 28 = 68 lalu pilih yang paling dekat."
+    },
+    {
+      "question": "Pelatihan diikuti 120 peserta, 15% tidak lulus tahap awal. Berapa yang lulus?",
+      "steps": [
+        "10% dari 120 = 12, dan 5% = 6. Maka 15% = 12 + 6 = **18**.",
+        "Yang lulus = 120 − 18 = **102**."
+      ],
+      "tip": "Hati-hati: 18 adalah jumlah yang tidak lulus, dan angka itu sengaja dipasang sebagai opsi jebakan."
+    }
+  ],
+  "traps_title": "Jebakan yang dipakai di opsi bank soal",
+  "traps": [
+    {"label": "Kelebihan satu beda (a + nb):", "text": "kamu memakai n, bukan n − 1. Ini pengecoh paling sering."},
+    {"label": "Kekurangan satu beda (a + (n−2)b):", "text": "kamu memakai n − 2 karena bingung menghitung."},
+    {"label": "n × a:", "text": "suku pertama dikalikan nomor suku. Ini bukan barisan aritmetika."}
+  ],
+  "practice_title": "Coba sendiri",
+  "practice": [
+    {"question": "Suku pertama 33, beda 9. Suku ke-5 = ...", "answer": "69", "explain": "4 × 9 = 36, lalu 33 + 36 = 69."},
+    {"question": "Suku pertama 18, beda 6. Suku ke-6 = ...", "answer": "48", "explain": "5 × 6 = 30, lalu 18 + 30 = 48."},
+    {"question": "Dari 250 undangan, 20% tidak hadir. Berapa yang hadir?", "answer": "200", "explain": "20% = 250 ÷ 5 = 50 tidak hadir. 250 − 50 = 200."}
+  ]
+}

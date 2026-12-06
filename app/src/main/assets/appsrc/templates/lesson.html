@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ module.topic }} • Modul CAT BKD</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"></head>
+<body><header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Modul belajar</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="lesson-main">
+<a class="lesson-back" href="/modul">← Semua modul</a>
+<section class="lesson-hero"><span class="eyebrow">{{ module.category }} · MODUL BELAJAR</span><h1>{{ module.topic }}</h1><p>{{ module.description }}</p>
+<div class="lesson-progress"><span>{{ module.lessons|length }} ringkasan pembahasan ditampilkan</span><span>Materi dari bank soal</span></div></section>
+{% for m in materi_list if m.category == module.category and m.topic == module.topic %}
+<a class="materi-banner" href="/materi/{{ m.slug }}"><span class="materi-banner-tag">MATERI</span><span><b>{{ m.title }}</b><small>Ringkasan, trik, dan contoh langkah demi langkah</small></span><strong>→</strong></a>
+{% endfor %}
+<div class="lesson-intro"><b>Bagaimana menggunakan modul ini?</b><p>Baca inti pembahasan pada setiap kartu. Setiap materi di bawah diambil dari kolom pembahasan soal yang sudah ada di bank soal CAT BKD, sehingga kamu bisa belajar dari konteks soal dan penjelasannya.</p></div>
+<section class="lesson-list"><div class="section-heading"><div><span class="eyebrow">MATERI INTI</span><h2>Belajar melalui pembahasan</h2></div></div>
+{% for item in module.lessons %}
+<article class="lesson-card"><div class="lesson-number">{{ "%02d"|format(loop.index) }}</div><div class="lesson-content">
+<div class="lesson-meta"><span>{{ module.category }}</span>{% if item.difficulty %}<span>{{ item.difficulty }}</span>{% endif %}</div>
+<h3>Konsep dari soal {{ loop.index }}</h3><p class="lesson-question">{{ item.question }}</p>
+<div class="lesson-explanation"><b>Inti pembahasan</b><p>{{ item.explanation or "Belum ada pembahasan untuk soal ini." }}</p></div>
+<details class="lesson-check"><summary>Lihat opsi dan kunci jawaban</summary>
+{% for key, value in item.options.items() %}<div class="lesson-option {% if key == item.answer %}is-answer{% endif %}"><b>{{ key }}.</b> {{ value }}{% if key == item.answer %}<span>✓ Kunci</span>{% endif %}</div>{% endfor %}
+</details></div></article>
+{% endfor %}</section>
+<div class="lesson-footer"><a class="btn-secondary" href="/modul">← Pilih modul lain</a><a class="btn-primary" href="/">Mulai latihan soal →</a></div>
+</main><footer class="app-footer">CAT BKD <span>•</span> Platform belajar mandiri</footer></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Belajar • CAT BKD</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"></head>
+<body class="dashboard-page">
+<header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Perjalanan belajarmu</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="dashboard-main">
+<section class="learning-hero"><span class="eyebrow">PUSAT MATERI CAT BKD</span><h1>Belajar bertahap, <em>selangkah lebih siap.</em></h1>
+<p>Pilih kelompok materi, pelajari pembahasan dari bank soal, lalu lanjutkan dengan latihan untuk menguji pemahaman.</p>
+<div class="learning-hero-stats"><span><b>{{ modules|length }}</b> modul topik</span><span><b>TWK · TIU · TKP</b> 3 kelompok materi</span></div></section>
+<a class="materi-banner belajar-banner" href="/belajar"><span class="materi-banner-tag">KELAS TPA</span><span><b>Numerik, Verbal, dan Figural</b><small>Lesson bertahap dengan daftar bab dan progres</small></span><strong>→</strong></a>
+{% for category in ["TWK","TIU","TKP"] %}
+<section class="section-block module-section"><div class="section-heading"><div><span class="eyebrow">{{ category }}</span>
+<h2>{% if category == "TWK" %}Tes Wawasan Kebangsaan{% elif category == "TIU" %}Tes Intelegensia Umum{% else %}Tes Karakteristik Pribadi{% endif %}</h2>
+<p>{% if category == "TWK" %}Pelajari dasar negara, konstitusi, dan persatuan.{% elif category == "TIU" %}Asah kemampuan numerik, verbal, dan penalaran.{% else %}Pahami sikap kerja dan pengambilan keputusan.{% endif %}</p></div></div>
+<div class="module-grid">
+{% for module in modules if module.category == category %}
+<a class="module-card" href="/modul/{{ module.category }}/{{ module.slug }}">
+<div class="module-card-top"><span class="module-code">{{ module.category }}</span><span class="module-count">{{ module.count }} soal sumber</span></div>
+<h3>{{ module.topic }}</h3><p>{{ module.description }}</p>
+<div class="module-card-bottom"><span>Materi & pembahasan</span><b>→</b></div></a>
+{% endfor %}
+</div></section>
+{% endfor %}
+<div class="result-actions"><a class="btn-secondary" href="/">← Kembali ke dashboard</a></div>
+</main><footer class="app-footer">CAT BKD <span>•</span> Platform belajar mandiri</footer></body></html>

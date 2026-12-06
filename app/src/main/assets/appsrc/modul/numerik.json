@@ -1,0 +1,193 @@
+{
+ "id": "numerik",
+ "no": 1,
+ "kode": "CAT BKD · Modul 01",
+ "title": "TPA Numerik",
+ "desc": "Berhitung cepat, deret, aritmetika sosial, aljabar, tabel dan grafik, sampai matriks angka.",
+ "bab": [
+  {
+   "no": 1,
+   "title": "Gambaran Tes Potensi dan strategi waktu",
+   "subs": [
+    {
+     "slug": "gambaran-tes",
+     "title": "Gambaran tes dan cara penilaian"
+    },
+    {
+     "slug": "strategi-waktu",
+     "title": "Strategi waktu: kerjakan, lompat, tebak"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Berhitung cepat",
+   "subs": [
+    {
+     "slug": "pecahan-persen",
+     "title": "Pecahan, desimal, dan persen"
+    },
+    {
+     "slug": "kali-bagi",
+     "title": "Trik kali dan bagi"
+    },
+    {
+     "slug": "kuadrat",
+     "title": "Kuadrat bilangan"
+    },
+    {
+     "slug": "perkiraan",
+     "title": "Pembulatan dan perkiraan"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Deret angka dan huruf",
+   "subs": [
+    {
+     "slug": "deret-angka",
+     "title": "Deret angka"
+    },
+    {
+     "slug": "deret-huruf",
+     "title": "Deret huruf"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Aritmetika sosial",
+   "subs": [
+    {
+     "slug": "untung-rugi",
+     "title": "Untung, rugi, dan diskon"
+    },
+    {
+     "slug": "bunga-pajak",
+     "title": "Bunga dan pajak"
+    },
+    {
+     "slug": "naik-turun",
+     "title": "Persen kenaikan dan penurunan"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "title": "Perbandingan, kecepatan, dan pekerjaan",
+   "subs": [
+    {
+     "slug": "perbandingan",
+     "title": "Perbandingan senilai dan berbalik nilai"
+    },
+    {
+     "slug": "skala",
+     "title": "Skala peta dan denah"
+    },
+    {
+     "slug": "kecepatan",
+     "title": "Jarak, kecepatan, dan waktu"
+    },
+    {
+     "slug": "pekerjaan",
+     "title": "Soal pekerjaan"
+    },
+    {
+     "slug": "rata-rata",
+     "title": "Rata-rata dan campuran"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "title": "Aljabar dan soal cerita",
+   "subs": [
+    {
+     "slug": "persamaan-linear",
+     "title": "Persamaan linear satu variabel"
+    },
+    {
+     "slug": "sistem-persamaan",
+     "title": "Sistem dua persamaan"
+    },
+    {
+     "slug": "soal-umur",
+     "title": "Soal umur"
+    },
+    {
+     "slug": "soal-bilangan",
+     "title": "Soal bilangan"
+    },
+    {
+     "slug": "pertidaksamaan",
+     "title": "Pertidaksamaan"
+    },
+    {
+     "slug": "jumlah-selisih",
+     "title": "Soal jumlah dan selisih"
+    },
+    {
+     "slug": "model-cerita",
+     "title": "Menyusun model dari cerita"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "title": "Membaca tabel dan grafik",
+   "subs": [
+    {
+     "slug": "tabel",
+     "title": "Membaca tabel"
+    },
+    {
+     "slug": "grafik",
+     "title": "Membaca grafik"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "title": "Kecukupan data",
+   "subs": [
+    {
+     "slug": "kecukupan-data",
+     "title": "Kecukupan data"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "title": "Matriks angka 3 × 3",
+   "subs": [
+    {
+     "slug": "matriks-baris",
+     "title": "Pola baris dan kolom"
+    },
+    {
+     "slug": "matriks-diagonal",
+     "title": "Pola diagonal dan campuran"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "title": "Ragam soal numerik lain",
+   "subs": [
+    {
+     "slug": "fpb-kpk",
+     "title": "FPB dan KPK"
+    },
+    {
+     "slug": "himpunan",
+     "title": "Himpunan"
+    },
+    {
+     "slug": "pangkat-akar",
+     "title": "Pangkat dan akar"
+    }
+   ]
+  }
+ ]
+}

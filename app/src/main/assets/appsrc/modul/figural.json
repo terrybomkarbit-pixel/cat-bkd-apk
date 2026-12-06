@@ -1,0 +1,149 @@
+{
+ "id": "figural",
+ "no": 3,
+ "kode": "CAT BKD · Modul 03",
+ "title": "TPA Figural",
+ "desc": "Transformasi gambar, deret dan analogi gambar, kubus dan dadu, pelipatan kertas, serta bayangan cermin.",
+ "bab": [
+  {
+   "no": 1,
+   "title": "Strategi figural",
+   "subs": [
+    {
+     "slug": "strategi-figural",
+     "title": "Cara membaca soal gambar"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Transformasi: rotasi, cermin, dan geser",
+   "subs": [
+    {
+     "slug": "rotasi",
+     "title": "Rotasi"
+    },
+    {
+     "slug": "pencerminan",
+     "title": "Pencerminan"
+    },
+    {
+     "slug": "pergeseran",
+     "title": "Pergeseran"
+    },
+    {
+     "slug": "transformasi-gabungan",
+     "title": "Transformasi gabungan"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Deret, analogi, dan klasifikasi gambar",
+   "subs": [
+    {
+     "slug": "deret-gambar",
+     "title": "Deret gambar"
+    },
+    {
+     "slug": "analogi-gambar",
+     "title": "Analogi gambar"
+    },
+    {
+     "slug": "klasifikasi-gambar",
+     "title": "Klasifikasi gambar"
+    },
+    {
+     "slug": "pola-penambahan",
+     "title": "Pola penambahan unsur"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Kubus, jaring-jaring, dan dadu",
+   "subs": [
+    {
+     "slug": "jaring-kubus",
+     "title": "Jaring-jaring kubus"
+    },
+    {
+     "slug": "dadu",
+     "title": "Dadu: sisi berhadapan"
+    },
+    {
+     "slug": "kubus-balok",
+     "title": "Kubus dan balok"
+    },
+    {
+     "slug": "kubus-satuan",
+     "title": "Kubus satuan"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "title": "Spasial lain: pelipatan kertas dan hitung bangun",
+   "subs": [
+    {
+     "slug": "lipat-kertas",
+     "title": "Pelipatan kertas dan lubang"
+    },
+    {
+     "slug": "hitung-bangun",
+     "title": "Menghitung bangun"
+    },
+    {
+     "slug": "hitung-segitiga",
+     "title": "Menghitung segitiga dan persegi"
+    },
+    {
+     "slug": "hitung-garis",
+     "title": "Menghitung ruas garis"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "title": "Ragam soal figural lain",
+   "subs": [
+    {
+     "slug": "bayangan-cermin",
+     "title": "Bayangan cermin"
+    },
+    {
+     "slug": "bayangan-air",
+     "title": "Bayangan air"
+    },
+    {
+     "slug": "gambar-berbeda",
+     "title": "Mencari gambar yang berbeda"
+    },
+    {
+     "slug": "gambar-gabung",
+     "title": "Menggabung bagian gambar"
+    },
+    {
+     "slug": "gambar-potong",
+     "title": "Memotong bagian gambar"
+    },
+    {
+     "slug": "pola-warna",
+     "title": "Pola warna"
+    },
+    {
+     "slug": "pola-arah",
+     "title": "Arah panah dan simbol"
+    },
+    {
+     "slug": "pola-posisi",
+     "title": "Perpindahan posisi"
+    },
+    {
+     "slug": "campuran-figural",
+     "title": "Latihan campuran"
+    }
+   ]
+  }
+ ]
+}

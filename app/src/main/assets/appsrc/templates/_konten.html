@@ -1,0 +1,23 @@
+{# Isi lesson (dipakai materi.html dan belajar_lesson.html). Variabel: m #}
+{% if m.tldr %}<aside class="mt-tldr"><div class="mt-tldr-title">⚡ Intinya (TL;DR)</div>
+<ul>{% for t in m.tldr %}<li><span>→</span><p>{{ t|hl }}</p></li>{% endfor %}</ul></aside>{% endif %}
+{% if m.intro %}<p class="mt-intro">{{ m.intro|hl }}</p>{% endif %}
+{% for tb in m.tables or [] %}
+<section class="mt-block"><h2 class="mt-h2">{{ tb.title }}</h2>
+<div class="mt-table-wrap"><table class="mt-table"><thead><tr>{% for h in tb.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in tb.rows %}<tr{% if loop.index0 in (tb.highlight_rows or []) %} class="is-key"{% endif %}>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% if tb.note %}<p class="mt-note">{{ tb.note }}</p>{% endif %}</section>
+{% endfor %}
+{% if m.tricks %}<section class="mt-block"><h2 class="mt-h2 mt-bar">{{ m.tricks_title or "Trik yang sering dipakai:" }}</h2>
+<ul class="mt-tricks">{% for t in m.tricks %}<li><b>{{ t.label }}</b> {{ t.text }}</li>{% endfor %}</ul></section>{% endif %}
+{% for ex in m.examples or [] %}
+<section class="mt-card"><span class="mt-pill">⚡ Contoh {{ loop.index }}</span>
+<p class="mt-q">{{ ex.question }}</p>
+<ol class="mt-steps">{% for s in ex.steps %}<li><i>{{ loop.index }}</i><span>{{ s|hl }}</span></li>{% endfor %}</ol>
+{% if ex.tip %}<p class="mt-tip">💡 {{ ex.tip }}</p>{% endif %}</section>
+{% endfor %}
+{% if m.traps %}<section class="mt-block"><h2 class="mt-h2 mt-bar">{{ m.traps_title or "Jebakan yang sering muncul" }}</h2>
+<ul class="mt-tricks mt-traps">{% for t in m.traps %}<li><b>{{ t.label }}</b> {{ t.text }}</li>{% endfor %}</ul></section>{% endif %}
+{% if m.practice %}<section class="mt-block"><h2 class="mt-h2 mt-bar">{{ m.practice_title or "Coba sendiri" }}</h2>
+{% for p in m.practice %}<details class="mt-practice"><summary><i>{{ loop.index }}</i>{{ p.question }}</summary>
+<div class="mt-answer">Jawaban: <mark>{{ p.answer }}</mark><p>{{ p.explain }}</p></div></details>{% endfor %}</section>{% endif %}

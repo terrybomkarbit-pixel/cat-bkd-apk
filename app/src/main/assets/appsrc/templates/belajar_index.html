@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelas TPA • CAT BKD</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"><link rel="stylesheet" href="/static/belajar.css"></head>
+<body>
+<header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Kelas TPA</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="bl-main">
+<a class="lesson-back" href="/modul">← Modul belajar</a>
+<section class="lesson-hero"><span class="eyebrow">KELAS TPA</span><h1>Belajar TPA bertahap</h1><p>Pilih modul, baca lesson satu per satu, dan lihat progresmu naik.</p></section>
+<div class="bl-grid">
+{% for md in moduls %}
+<a class="bl-modcard" href="/belajar/{{ md.id }}" data-mid="{{ md.id }}" data-slugs="{{ md.slugs|join(',') }}">
+<span class="bl-kode">{{ md.kode }}</span><h3>{{ md.title }}</h3><p>{{ md.desc }}</p>
+<div class="bl-meta">{{ md.bab|length }} bab · {{ md.total }} lesson · {{ md.ready }} tersedia</div>
+<div class="bl-bar"><i></i></div><small class="bl-pct">0/{{ md.total }} lesson · 0%</small></a>
+{% endfor %}
+</div></main>
+<script src="/static/belajar.js"></script></body></html>

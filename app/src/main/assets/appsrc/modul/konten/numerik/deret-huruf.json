@@ -1,0 +1,108 @@
+{
+ "tldr": [
+  "Ubah huruf jadi angka (A = 1 sampai Z = 26), selesaikan sebagai deret angka, lalu ubah balik.",
+  "Hafal tonggak **E = 5, J = 10, O = 15, T = 20, Y = 25** (**EJOTY**).",
+  "Kalau melewati Z, lanjut dari A lagi: kurangi 26."
+ ],
+ "intro": "Deret huruf sebenarnya deret angka yang disamarkan. Kuncinya cepat tahu posisi huruf tanpa menghitung dari A.",
+ "tables": [
+  {
+   "title": "Tonggak posisi huruf",
+   "head": [
+    "Huruf",
+    "Posisi",
+    "Cara ingat"
+   ],
+   "highlight_rows": [],
+   "rows": [
+    [
+     "E",
+     "5",
+     "EJOTY"
+    ],
+    [
+     "J",
+     "10",
+     "EJOTY"
+    ],
+    [
+     "O",
+     "15",
+     "EJOTY"
+    ],
+    [
+     "T",
+     "20",
+     "EJOTY"
+    ],
+    [
+     "Y",
+     "25",
+     "EJOTY"
+    ]
+   ],
+   "note": "Huruf lain dihitung dari tonggak terdekat. Misal P = O + 1 = 16."
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Selisih bertingkat berlaku juga:",
+   "text": "B, D, G, K → selisih 2, 3, 4, berikutnya +5."
+  },
+  {
+   "label": "Putar balik:",
+   "text": "kalau melewati 26, kurangi 26. 29 → 3 → C."
+  }
+ ],
+ "examples": [
+  {
+   "question": "A, C, E, G, ... berikutnya?",
+   "steps": [
+    "Ubah ke angka: 1, 3, 5, 7.",
+    "Selisih +2, berikutnya 9 → **I**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "Z, X, V, T, ... berikutnya?",
+   "steps": [
+    "26, 24, 22, 20.",
+    "Selisih −2, berikutnya 18 → **R**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "B, D, G, K, ... berikutnya?",
+   "steps": [
+    "2, 4, 7, 11.",
+    "Selisih 2, 3, 4, berikutnya +5: 16 → **P**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "W, Z, C, F, ... berikutnya?",
+   "steps": [
+    "23, 26, 29, 32. Kurangi 26 saat lewat Z: 3 (C), 6 (F).",
+    "Berikutnya 35 − 26 = 9 → **I**."
+   ],
+   "tip": ""
+  }
+ ],
+ "practice": [
+  {
+   "question": "C, F, I, L, ... berikutnya?",
+   "answer": "O",
+   "explain": "3, 6, 9, 12, lalu 15 = O."
+  },
+  {
+   "question": "A, B, D, G, K, ... berikutnya?",
+   "answer": "P",
+   "explain": "Selisih 1, 2, 3, 4, lalu +5. 11 + 5 = 16 = P."
+  },
+  {
+   "question": "Y, W, U, S, ... berikutnya?",
+   "answer": "Q",
+   "explain": "25, 23, 21, 19, lalu 17 = Q."
+  }
+ ]
+}

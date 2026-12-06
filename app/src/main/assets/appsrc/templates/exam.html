@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Ujian • CAT BKD</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body class="exam-page">
+<header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Ruang ujian</small></span></a><span class="exam-mode-label">{{ session.mode }}</span><a class="exit-link" href="/">Keluar</a></header>
+<main class="exam-main">
+  <div class="exam-heading"><div><span class="eyebrow">COMPUTER ASSISTED TEST</span><h1>Kerjakan dengan fokus</h1><p>Pilih satu jawaban terbaik untuk setiap soal.</p></div><div class="exam-metrics"><div class="metric-box"><small>WAKTU TERSISA</small><strong id="timer">00:30:00</strong></div><div class="metric-box"><small>TERJAWAB</small><strong id="answered">0/{{ questions|length }}</strong></div></div></div>
+  <div class="exam-layout">
+    <section class="question-panel">
+      <div class="question-head"><span class="question-chip" id="category">SOAL</span><span class="question-counter" id="number">Soal 1</span></div>
+      {% for q in questions %}
+      <div class="question-card" data-index="{{ loop.index0 }}" data-answer-id="{{ q.answer_id }}" {% if not loop.first %}style="display:none"{% endif %}>
+        <p class="question-text">{{ q.question }}</p>
+        <div class="options">{% for option in q.options %}
+          <label class="option"><input type="radio" name="question_{{ q.answer_id }}" value="{{ option.key }}" {% if q.selected_answer == option.key %}checked{% endif %}><span class="option-key">{{ option.key }}</span><span class="option-text">{{ option.text }}</span></label>
+        {% endfor %}</div>
+        <button type="button" class="doubt-button" data-answer-id="{{ q.answer_id }}" aria-pressed="{{ 'true' if q.is_doubtful else 'false' }}">{{ "★ Ditandai ragu-ragu" if q.is_doubtful else "☆ Tandai ragu-ragu" }}</button>
+      </div>{% endfor %}
+      <div class="exam-controls"><button type="button" id="previous" class="btn-secondary">← Sebelumnya</button><button type="button" id="next" class="btn-primary">Selanjutnya →</button></div>
+      <p id="save-status" class="save-status">✓ Jawaban tersimpan otomatis</p>
+    </section>
+    <aside class="question-sidebar"><div class="sidebar-title"><div><b>Navigasi soal</b><small>Pilih nomor untuk berpindah</small></div><span>{{ questions|length }} soal</span></div>
+      <div class="nav-legend"><span><i class="legend-done"></i> Terjawab</span><span><i class="legend-doubt"></i> Ragu-ragu</span></div>
+      <div id="number-grid">{% for q in questions %}<button type="button" class="number-btn" data-number="{{ loop.index0 }}">{{ loop.index }}</button>{% endfor %}</div>
+      <form action="/finish/{{ session.id }}" method="POST" id="finish-form"><button class="finish-button" type="submit">Selesaikan ujian <span>→</span></button></form>
+      <small class="sidebar-hint">Pastikan jawaban sudah tersimpan sebelum menyelesaikan ujian.</small>
+    </aside>
+  </div>
+</main>
+<script>window.CAT_CONFIG = { sessionId: {{ session.id }}, duration: {{ duration }}, total: {{ questions|length }} };</script>
+</body></html>

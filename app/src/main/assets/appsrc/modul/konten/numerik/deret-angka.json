@@ -1,0 +1,136 @@
+{
+ "tldr": [
+  "Cek **selisih** antarsuku dulu. Kalau tetap, itu barisan aritmetika: Un = a + (n − 1) × b.",
+  "Kalau antarsuku **dikali bilangan yang sama**, itu barisan geometri.",
+  "Kalau selisihnya ikut berubah, cek selisih dari selisih. Kalau naik-turun bergantian, pisahkan jadi dua deret."
+ ],
+ "intro": "Deret angka adalah soal paling sering muncul di numerik. Di bank soalmu, soal suku ke-5 dan ke-6 barisan aritmetika muncul ratusan kali, jadi pola ini wajib lancar.",
+ "tables": [
+  {
+   "title": "Jenis deret dan cara mengenalinya",
+   "head": [
+    "Jenis",
+    "Ciri",
+    "Contoh"
+   ],
+   "highlight_rows": [
+    0
+   ],
+   "rows": [
+    [
+     "Aritmetika",
+     "selisih tetap",
+     "4, 9, 14, 19 → +5"
+    ],
+    [
+     "Geometri",
+     "rasio tetap",
+     "3, 6, 12, 24 → ×2"
+    ],
+    [
+     "Selisih bertingkat",
+     "selisih naik 1, 2, 3...",
+     "2, 3, 5, 8, 12 → +1, +2, +3, +4"
+    ],
+    [
+     "Dua deret",
+     "ganjil dan genap beda pola",
+     "3, 10, 6, 13, 9, 16"
+    ],
+    [
+     "Kuadrat",
+     "1, 4, 9, 16, 25",
+     "n × n"
+    ]
+   ],
+   "note": "Angka di depan b pada Un selalu n − 1. Suku ke-5 = a + 4b, suku ke-6 = a + 5b."
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Hitung anak tangga dulu:",
+   "text": "tulis n − 1 sebelum menghitung. Suku ke-5 → 4 kali beda."
+  },
+  {
+   "label": "Pisahkan posisi ganjil dan genap:",
+   "text": "kalau selisih berurutan acak, mungkin ada dua deret yang digabung."
+  }
+ ],
+ "examples": [
+  {
+   "question": "Suku pertama 23, beda 8. Suku ke-5 = ...",
+   "steps": [
+    "n − 1 = 4 kali menambah beda.",
+    "4 × 8 = 32.",
+    "23 + 32 = **55**."
+   ],
+   "tip": "Jebakan opsi: 63 (menambah 5 kali) dan 47 (menambah 3 kali)."
+  },
+  {
+   "question": "Suku pertama 12, beda 9. Suku ke-6 = ...",
+   "steps": [
+    "n − 1 = 5 kali.",
+    "5 × 9 = 45 (9 × 10 ÷ 2).",
+    "12 + 45 = **57**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "3, 6, 12, 24, ... Suku berikutnya?",
+   "steps": [
+    "Selisih tidak tetap (3, 6, 12), jadi cek rasio: 6 ÷ 3 = 2, 12 ÷ 6 = 2.",
+    "24 × 2 = **48**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "2, 3, 5, 8, 12, ... Suku berikutnya?",
+   "steps": [
+    "Selisihnya 1, 2, 3, 4, jadi berikutnya +5.",
+    "12 + 5 = **17**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "3, 10, 6, 13, 9, 16, ... Suku ke-7?",
+   "steps": [
+    "Posisi ganjil: 3, 6, 9 (+3). Posisi genap: 10, 13, 16 (+3).",
+    "Suku ke-7 adalah ganjil berikutnya: 9 + 3 = **12**."
+   ],
+   "tip": ""
+  }
+ ],
+ "traps_title": "Jebakan yang sering muncul",
+ "traps": [
+  {
+   "label": "Memakai n, bukan n − 1:",
+   "text": "hasilnya kelebihan satu beda."
+  },
+  {
+   "label": "Mengira semua deret aritmetika:",
+   "text": "selalu cek selisih beberapa suku, bukan dua saja."
+  }
+ ],
+ "practice": [
+  {
+   "question": "7, 12, 17, 22, ... berikutnya?",
+   "answer": "27",
+   "explain": "Selisih +5, 22 + 5 = 27."
+  },
+  {
+   "question": "5, 10, 20, 40, ... berikutnya?",
+   "answer": "80",
+   "explain": "Rasio ×2, 40 × 2 = 80."
+  },
+  {
+   "question": "1, 2, 4, 7, 11, ... berikutnya?",
+   "answer": "16",
+   "explain": "Selisih 1, 2, 3, 4, lalu +5. 11 + 5 = 16."
+  },
+  {
+   "question": "2, 5, 4, 7, 6, 9, ... suku ke-7?",
+   "answer": "8",
+   "explain": "Ganjil: 2, 4, 6, lalu 8. Genap: 5, 7, 9."
+  }
+ ]
+}

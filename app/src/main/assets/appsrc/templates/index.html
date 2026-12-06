@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT BKD • Dashboard</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dashboard-page">
+<header class="app-header">
+  <a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Computer Assisted Test</small></span></a>
+  <nav class="top-nav"><a class="nav-active" href="/">Dashboard</a><a href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav>
+  <span class="header-pill"><i></i> Mode latihan</span>
+</header>
+<main class="dashboard-main">
+  <section class="welcome">
+    <div class="welcome-copy">
+      <span class="eyebrow">PLATFORM LATIHAN & SIMULASI</span>
+      <h1>Selamat datang di <em>CAT BKD</em></h1>
+      <p>Asah kemampuan, ukur perkembangan, dan persiapkan diri menghadapi ujian dengan latihan yang terarah.</p>
+      <a class="welcome-link" href="#pilih-mode">Mulai latihan <span>→</span></a>
+    </div>
+    <div class="welcome-art" aria-hidden="true"><div class="art-ring"></div><div class="art-card"><span>CAT</span><strong>BKD</strong><small>LATIHAN CERDAS</small><div class="art-lines"><i></i><i></i><i></i></div></div><div class="art-dot"></div></div>
+  </section>
+
+  <section class="overview-grid">
+    <article class="overview-card"><div class="overview-icon blue">▤</div><div><span>Total bank soal</span><strong>{{ total }}</strong><small>Soal tersedia</small></div></article>
+    <article class="overview-card"><div class="overview-icon violet">✓</div><div><span>Ujian diselesaikan</span><strong>{{ history_count }}</strong><small>Riwayat tersimpan</small></div></article>
+    <article class="overview-card"><div class="overview-icon teal">◈</div><div><span>Kategori latihan</span><strong>03</strong><small>TWK • TIU • TKP</small></div></article>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading"><div><span class="eyebrow">MATERI LATIHAN</span><h2>Bank soal berdasarkan kategori</h2><p>Pilih kategori untuk berlatih lebih fokus.</p></div></div>
+    <div class="category-grid">
+      <article class="category-card cat-twk"><div class="cat-top"><span class="cat-icon">TWK</span><span class="cat-count">{{ available["TWK"] }} soal</span></div><h3>Tes Wawasan Kebangsaan</h3><p>Uji pemahaman kebangsaan, konstitusi, dan nilai-nilai dasar.</p><span class="cat-label">Wawasan & kebangsaan</span></article>
+      <article class="category-card cat-tiu"><div class="cat-top"><span class="cat-icon">TIU</span><span class="cat-count">{{ available["TIU"] }} soal</span></div><h3>Tes Intelegensia Umum</h3><p>Latih kemampuan verbal, numerik, dan penalaran logis.</p><span class="cat-label">Logika & kemampuan</span></article>
+      <article class="category-card cat-tkp"><div class="cat-top"><span class="cat-icon">TKP</span><span class="cat-count">{{ available["TKP"] }} soal</span></div><h3>Tes Karakteristik Pribadi</h3><p>Asah pengambilan keputusan dan sikap dalam situasi kerja.</p><span class="cat-label">Karakter & perilaku</span></article>
+    </div>
+  </section>
+
+  <a class="learning-banner" href="/modul">
+    <span class="learning-banner-icon">▤</span>
+    <span><b>Jelajahi Modul Belajar</b><small>Pelajari materi per topik, lalu lanjutkan dengan latihan soal.</small></span>
+    <strong>Mulai belajar →</strong>
+  </a>
+
+  <section class="section-block" id="pilih-mode">
+    <div class="section-heading"><div><span class="eyebrow">MULAI SEKARANG</span><h2>Pilih mode latihan</h2><p>Atur jenis latihan sesuai target belajarmu.</p></div></div>
+    <form action="/start" method="POST" class="mode-grid">
+      <button class="mode-card" name="mode" value="campuran"><span class="mode-symbol">✦</span><span class="mode-tag">REKOMENDASI</span><strong>Latihan Campuran</strong><small>Soal dari seluruh kategori secara acak.</small><span class="mode-action">Mulai latihan <b>→</b></span></button>
+      <button class="mode-card" name="mode" value="TWK"><span class="mode-symbol">▧</span><strong>Latihan TWK</strong><small>Fokus pada wawasan kebangsaan.</small><span class="mode-action">Mulai latihan <b>→</b></span></button>
+      <button class="mode-card" name="mode" value="TIU"><span class="mode-symbol">⌁</span><strong>Latihan TIU</strong><small>Fokus pada kemampuan intelegensia.</small><span class="mode-action">Mulai latihan <b>→</b></span></button>
+      <button class="mode-card" name="mode" value="TKP"><span class="mode-symbol">◉</span><strong>Latihan TKP</strong><small>Fokus pada karakteristik pribadi.</small><span class="mode-action">Mulai latihan <b>→</b></span></button>
+      <div class="custom-card"><div class="custom-head"><span class="mode-symbol">⚙</span><div><strong>Mode Bebas</strong><small>Tentukan jumlah soal sendiri.</small></div></div><label for="question_count">Jumlah soal</label><div class="custom-input"><input type="number" id="question_count" name="question_count" min="1" max="{{ total }}" value="10" required><button type="submit" name="mode" value="custom">Mulai →</button></div><small class="field-note">Maksimal {{ total }} soal tersedia.</small></div>
+      <button class="mode-card mode-full" name="mode" value="full" {% if not full_ready %}disabled{% endif %}><span class="mode-symbol">★</span><span class="mode-tag">SIMULASI LENGKAP</span><strong>Simulasi SKD Penuh</strong><small>110 soal • 100 menit • TWK, TIU, dan TKP.</small><span class="mode-action">{% if full_ready %}Mulai simulasi{% else %}Bank soal belum mencukupi{% endif %} <b>→</b></span></button>
+    </form>
+  </section>
+  <a class="history-banner" href="/history"><span class="history-banner-icon">◷</span><span><b>Lihat riwayat ujian</b><small>Pantau hasil latihan yang sudah kamu selesaikan.</small></span><strong>→</strong></a>
+</main>
+<footer class="app-footer">CAT BKD <span>•</span> Platform latihan mandiri</footer>
+</body></html>

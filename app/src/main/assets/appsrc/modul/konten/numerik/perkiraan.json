@@ -1,0 +1,95 @@
+{
+ "tldr": [
+  "Bulatkan angka dulu, hitung cepat, lalu **koreksi** selisihnya.",
+  "Kalau opsi berjauhan, perkiraan sudah cukup untuk memilih jawaban.",
+  "Cek **digit terakhir** untuk memastikan hasil tidak meleset."
+ ],
+ "intro": "Banyak soal tidak butuh hasil persis. Perkiraan yang baik bisa menghemat waktu dan mencegah salah hitung.",
+ "tables": [
+  {
+   "title": "Bulatkan lalu koreksi",
+   "head": [
+    "Angka",
+    "Bulatkan",
+    "Koreksi"
+   ],
+   "highlight_rows": [],
+   "rows": [
+    [
+     "498",
+     "500",
+     "kurangi 2 kali pengali"
+    ],
+    [
+     "19,8",
+     "20",
+     "kurangi 0,2 kali pengali"
+    ],
+    [
+     "301",
+     "300",
+     "tambah 1 kali pengali"
+    ],
+    [
+     "99",
+     "100",
+     "kurangi 1 kali pengali"
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Arah koreksi:",
+   "text": "kalau dibulatkan ke atas, hasil terlalu besar, jadi kurangi. Kalau ke bawah, tambahkan."
+  },
+  {
+   "label": "Cek digit terakhir:",
+   "text": "498 × 21 berakhiran 8 × 1 = 8, jadi hasil harus berakhiran 8."
+  }
+ ],
+ "examples": [
+  {
+   "question": "498 × 21 = ...",
+   "steps": [
+    "Bulatkan 498 jadi 500: 500 × 21 = 10.500.",
+    "Koreksi kelebihan 2 × 21 = 42: 10.500 − 42 = **10.458**."
+   ],
+   "tip": "Kalau opsinya berjauhan, berhenti di 10.500 dan pilih yang paling dekat."
+  },
+  {
+   "question": "612 ÷ 29 kira-kira berapa?",
+   "steps": [
+    "Bulatkan: 600 ÷ 30 = 20.",
+    "Hasil asli sedikit di atas 20, jadi pilih opsi **sekitar 21**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "19,8% dari 500 kira-kira berapa?",
+   "steps": [
+    "Bulatkan ke 20%: 20% dari 500 = 100.",
+    "Koreksi 0,2% dari 500 = 1, jadi **99**."
+   ],
+   "tip": ""
+  }
+ ],
+ "practice": [
+  {
+   "question": "301 × 19 = ...",
+   "answer": "5.719",
+   "explain": "300 × 19 = 5.700, tambah 1 × 19 = 19, jadi 5.719."
+  },
+  {
+   "question": "99 × 51 = ...",
+   "answer": "5.049",
+   "explain": "100 × 51 = 5.100, kurangi 51 → 5.049."
+  },
+  {
+   "question": "4,9% dari 800 kira-kira berapa?",
+   "answer": "39,2",
+   "explain": "5% dari 800 = 40, kurangi 0,1% dari 800 = 0,8 → 39,2."
+  }
+ ]
+}

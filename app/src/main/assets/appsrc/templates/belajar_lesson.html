@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cur.title }} • {{ md.title }}</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"><link rel="stylesheet" href="/static/belajar.css"></head>
+<body>
+<main class="mt-main bl-lesson">
+<a class="lesson-back" href="/belajar/{{ md.id }}">← {{ md.title }}</a>
+<section class="lesson-hero"><span class="eyebrow">{{ md.kode }} · BAB {{ bab.no }}</span><h1>{{ cur.title }}</h1><p>{{ bab.title }}</p>
+<div class="lesson-progress"><span>Lesson {{ pos }} dari {{ md.total }}</span></div></section>
+{% if m %}{% include "_konten.html" %}
+{% else %}<section class="bl-soon"><b>Materi sedang disiapkan</b><p>Lesson ini belum ditulis. Kamu bisa lanjut ke lesson berikutnya dulu.</p></section>{% endif %}
+</main>
+
+<nav class="bl-nav">
+{% if prev %}<a class="bl-nav-btn" href="/belajar/{{ md.id }}/{{ prev.slug }}"><span>←</span>Sebelum</a>{% else %}<span class="bl-nav-btn is-off"><span>←</span>Sebelum</span>{% endif %}
+<button type="button" class="bl-nav-btn" id="bl-open"><span>☰</span>Daftar</button>
+<a class="bl-nav-btn" href="/belajar/{{ md.id }}"><span>▦</span>Beranda</a>
+<a class="bl-nav-btn bl-nav-next bl-done" data-mid="{{ md.id }}" data-slug="{{ cur.slug }}" data-mark="{{ 1 if m else 0 }}"
+ href="{% if nxt %}/belajar/{{ md.id }}/{{ nxt.slug }}{% else %}/belajar/{{ md.id }}{% endif %}"><span>→</span>{% if nxt %}Lanjut{% else %}Selesai{% endif %}</a>
+</nav>
+
+<div id="bl-sheet" class="bl-sheet" hidden>
+<div class="bl-sheet-panel">
+<div class="bl-sheet-head"><h2>Daftar lesson</h2><button type="button" class="bl-x" id="bl-close" aria-label="Tutup">✕</button></div>
+<div class="bl-sheetcard" data-mid="{{ md.id }}" data-slugs="{{ md.slugs|join(',') }}"><div class="bl-sheetcard-top"><span class="bl-chip">{{ md.title }}</span><span class="bl-pct">0/{{ md.total }} lesson · 0%</span></div>
+<h3>{{ md.title }}</h3><div class="bl-bar"><i></i></div></div>
+{% for b in md.bab %}
+<div class="bl-babhead"><span>{{ b.no }}. {{ b.title }}</span><span class="bl-chip bl-count" data-mid="{{ md.id }}" data-slugs="{{ b.slugs|join(',') }}">0/{{ b.subs|length }}</span></div>
+{% for s in b.subs %}<a class="bl-sub{% if s.slug == cur.slug %} is-cur{% endif %}" data-mid="{{ md.id }}" data-slug="{{ s.slug }}" href="/belajar/{{ md.id }}/{{ s.slug }}"><i>✓</i><span>{{ s.title }}</span>{% if not s.ready %}<em>segera</em>{% endif %}</a>{% endfor %}
+{% endfor %}
+</div></div>
+<script src="/static/belajar.js"></script></body></html>

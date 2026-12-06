@@ -1,0 +1,119 @@
+{
+ "tldr": [
+  "Kali 5, 25, dan 50 bisa dibuat dari **kali 10 atau 100, lalu bagi**.",
+  "Kali 9 = kali 10 lalu kurangi bilangannya. Kali 11 = jumlahkan dua digitnya.",
+  "Bagi 5 = kali 2 lalu bagi 10. Bagi 25 = kali 4 lalu bagi 100."
+ ],
+ "intro": "Operasi kali dan bagi yang panjang bisa dipotong jadi dua langkah pendek. Hafalkan pasangan di bawah ini, lalu pakai berulang.",
+ "tables": [
+  {
+   "title": "Pasangan trik",
+   "head": [
+    "Operasi",
+    "Cara",
+    "Contoh"
+   ],
+   "highlight_rows": [],
+   "rows": [
+    [
+     "× 5",
+     "× 10 lalu ÷ 2",
+     "48 × 5 → 480 ÷ 2 = 240"
+    ],
+    [
+     "× 25",
+     "× 100 lalu ÷ 4",
+     "36 × 25 → 3.600 ÷ 4 = 900"
+    ],
+    [
+     "× 50",
+     "× 100 lalu ÷ 2",
+     "36 × 50 → 3.600 ÷ 2 = 1.800"
+    ],
+    [
+     "× 9",
+     "× 10 lalu − bilangan",
+     "46 × 9 → 460 − 46 = 414"
+    ],
+    [
+     "× 11",
+     "jumlahkan digit",
+     "34 × 11 → 3 | 3+4 | 4 = 374"
+    ],
+    [
+     "÷ 5",
+     "× 2 lalu ÷ 10",
+     "340 ÷ 5 → 680 ÷ 10 = 68"
+    ],
+    [
+     "÷ 25",
+     "× 4 lalu ÷ 100",
+     "450 ÷ 25 → 1.800 ÷ 100 = 18"
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Kali 25:",
+   "text": "kalikan 100, lalu bagi 4. 36 × 25 = 3.600 ÷ 4 = 900."
+  },
+  {
+   "label": "Kali 11 dengan bawaan:",
+   "text": "kalau jumlah dua digit lebih dari 9, angka 1 dibawa ke digit depan."
+  }
+ ],
+ "examples": [
+  {
+   "question": "64 × 25 = ...",
+   "steps": [
+    "Kalikan 100: 64 × 100 = 6.400.",
+    "Bagi 4: 6.400 ÷ 4 = **1.600**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "57 × 11 = ...",
+   "steps": [
+    "Digit depan 5, digit belakang 7, tengahnya 5 + 7 = 12.",
+    "Tengah 12 ditulis 2 dan 1 dibawa ke depan: 5 + 1 = 6.",
+    "Hasilnya **627**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "78 × 9 = ...",
+   "steps": [
+    "Kalikan 10: 780.",
+    "Kurangi 78: 780 − 78 = **702**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "1.250 ÷ 25 = ...",
+   "steps": [
+    "Kalikan 4: 1.250 × 4 = 5.000.",
+    "Bagi 100: 5.000 ÷ 100 = **50**."
+   ],
+   "tip": ""
+  }
+ ],
+ "practice": [
+  {
+   "question": "44 × 25 = ...",
+   "answer": "1.100",
+   "explain": "4.400 ÷ 4 = 1.100."
+  },
+  {
+   "question": "82 × 11 = ...",
+   "answer": "902",
+   "explain": "8 | 8+2=10 | 2 → tengah 0 bawa 1 → 9 0 2 = 902."
+  },
+  {
+   "question": "520 ÷ 5 = ...",
+   "answer": "104",
+   "explain": "520 × 2 = 1.040, lalu ÷ 10 = 104."
+  }
+ ]
+}

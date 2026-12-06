@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi • CAT BKD</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"></head>
+<body><header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Materi belajar</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="mt-main"><a class="lesson-back" href="/modul">← Semua modul</a>
+<div class="section-heading"><div><span class="eyebrow">MATERI LENGKAP</span><h2>Lesson dengan contoh langkah demi langkah</h2></div></div>
+{% for m in items %}<a class="materi-banner" href="/materi/{{ m.slug }}"><span class="materi-banner-tag">{{ m.category }}</span><span><b>{{ m.title }}</b><small>{{ m.subtitle }}</small></span><strong>→</strong></a>
+{% else %}<p class="mt-note">Belum ada materi.</p>{% endfor %}
+</main></body></html>

@@ -1,0 +1,88 @@
+{
+ "tldr": [
+  "Satu sesi penuh di aplikasi ini berisi **110 soal** dengan waktu **100 menit**: TWK 30, TIU 35, TKP 45.",
+  "Soal TWK dan TIU bernilai **5 poin kalau benar** dan **0 kalau salah**. Salah tidak mengurangi nilai, jadi jangan biarkan kosong.",
+  "Batas lulus TIU di aplikasi ini adalah **80 poin**, artinya minimal **16 soal benar** dari 35."
+ ],
+ "intro": "TIU (Tes Intelegensia Umum) menguji beberapa jenis soal: numerik, verbal, figural, logika, dan analitis. Di kelas ini numerik, verbal, dan figural dibahas sebagai modul sendiri, sedangkan logika dan analitis ada di modul Verbal. Kabar baiknya, untuk lulus TIU kamu **tidak perlu benar semua**.",
+ "tables": [
+  {
+   "title": "Komposisi satu sesi penuh",
+   "head": [
+    "Kelompok",
+    "Jumlah soal",
+    "Batas lulus"
+   ],
+   "highlight_rows": [
+    1
+   ],
+   "rows": [
+    [
+     "TWK",
+     "30",
+     "65"
+    ],
+    [
+     "TIU",
+     "35",
+     "80"
+    ],
+    [
+     "TKP",
+     "45",
+     "166"
+    ],
+    [
+     "Total",
+     "110",
+     "-"
+    ]
+   ],
+   "note": "Angka ini mengikuti pengaturan aplikasi CAT BKD milikmu."
+  }
+ ],
+ "tricks": [
+  {
+   "label": "Hitung target dulu:",
+   "text": "80 ÷ 5 = 16. Kamu hanya perlu 16 soal TIU yang benar, kurang dari separuh dari 35."
+  },
+  {
+   "label": "Fokus yang pasti bisa:",
+   "text": "soal numerik mudah dan sedang adalah poin termurah. Kerjakan itu lebih dulu."
+  },
+  {
+   "label": "Jangan kosongkan jawaban:",
+   "text": "salah bernilai 0, sama seperti kosong. Menebak tidak merugikan."
+  }
+ ],
+ "examples": [
+  {
+   "question": "Kamu menjawab 20 soal TIU dengan benar. Berapa nilai TIU-mu, dan apakah lulus?",
+   "steps": [
+    "Nilai = 20 × 5 = **100**.",
+    "Batas lulus TIU 80, dan 100 ≥ 80, jadi **lulus TIU**."
+   ],
+   "tip": ""
+  },
+  {
+   "question": "Agar tetap mencapai 80, berapa soal TIU yang masih boleh salah atau kosong?",
+   "steps": [
+    "Soal benar minimal 80 ÷ 5 = **16**.",
+    "Boleh salah atau kosong: 35 − 16 = **19 soal**."
+   ],
+   "tip": "Ini sebabnya melompati soal yang terlalu sulit bukan masalah besar."
+  }
+ ],
+ "practice": [
+  {
+   "question": "Kamu benar 14 soal TIU. Berapa nilainya, dan lulus?",
+   "answer": "70, belum lulus",
+   "explain": "14 × 5 = 70, kurang 10 poin dari 80 (kurang 2 soal benar)."
+  },
+  {
+   "question": "Berapa soal TIU yang harus benar untuk nilai 100?",
+   "answer": "20",
+   "explain": "100 ÷ 5 = 20."
+  }
+ ]
+}

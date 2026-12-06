@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ m.title }} • Materi CAT BKD</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/materi.css"></head>
+<body>
+<header class="app-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>CAT <b>BKD</b><small>Materi belajar</small></span></a>
+<nav class="top-nav"><a href="/">Dashboard</a><a class="nav-active" href="/modul">Modul Belajar</a><a href="/history">Riwayat Ujian</a></nav></header>
+<main class="mt-main">
+<a class="lesson-back" href="/modul/{{ m.category }}/{{ m.topic|lower|replace(' ', '-') }}">← Kembali ke modul {{ m.topic }}</a>
+<section class="lesson-hero"><span class="eyebrow">{{ m.category }} · {{ m.topic|upper }}</span><h1>{{ m.title }}</h1><p>{{ m.subtitle }}</p>
+{% if stat %}<div class="lesson-progress"><span>{{ stat.cocok }} dari {{ stat.total }} soal {{ m.topic }} di bankmu memakai pola ini</span></div>{% endif %}</section>
+{% include "_konten.html" %}
+<div class="lesson-footer"><a class="btn-secondary" href="/modul">← Semua modul</a><a class="btn-primary" href="/">Mulai latihan soal →</a></div>
+</main><footer class="app-footer">CAT BKD <span>•</span> Platform belajar mandiri</footer></body></html>
