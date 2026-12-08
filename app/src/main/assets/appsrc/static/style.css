@@ -112,9 +112,10 @@ a{color:inherit}
 .btn-hapus,.delete-all{background:#ffe4d3;color:#b93f12;border:2px solid #f0b79a;border-radius:12px}
 .badge-lulus{background:#dff5cf;color:#1d6a3f}
 .badge-gagal{background:#ffe4d3;color:#b93f12}
-/* mobile: tombol navigasi melayang di bawah */
+/* mobile: tombol navigasi melayang di bawah (fixed + ruang aman agar opsi & tombol ragu-ragu tidak tertutup) */
 @media(max-width:800px){
- .exam-controls{position:sticky;bottom:10px;z-index:6;background:#fff;border:2px solid var(--dark);border-radius:20px;padding:8px;margin-top:22px;box-shadow:0 8px 20px #10231b25}
+ .exam-main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+ .exam-controls{position:fixed;left:13px;right:13px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border:2px solid var(--dark);border-radius:20px;padding:8px;margin:0;box-shadow:0 8px 20px #10231b25}
  .exam-controls button{padding:13px 10px}
 }
 .review-question,.lesson-question{color:var(--dark)}

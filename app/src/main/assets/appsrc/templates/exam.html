@@ -10,9 +10,9 @@
       <div class="question-head"><span class="question-chip" id="category">SOAL</span><span class="question-counter" id="number">Soal 1</span></div>
       {% for q in questions %}
       <div class="question-card" data-index="{{ loop.index0 }}" data-answer-id="{{ q.answer_id }}" {% if not loop.first %}style="display:none"{% endif %}>
-        <p class="question-text">{{ q.question }}</p>
+        <p class="question-text">{{ q.question|clean }}</p>
         <div class="options">{% for option in q.options %}
-          <label class="option"><input type="radio" name="question_{{ q.answer_id }}" value="{{ option.key }}" {% if q.selected_answer == option.key %}checked{% endif %}><span class="option-key">{{ option.key }}</span><span class="option-text">{{ option.text }}</span></label>
+          <label class="option"><input type="radio" name="question_{{ q.answer_id }}" value="{{ option.key }}" {% if q.selected_answer == option.key %}checked{% endif %}><span class="option-key">{{ option.key }}</span><span class="option-text">{{ option.text|clean }}</span></label>
         {% endfor %}</div>
         <button type="button" class="doubt-button" data-answer-id="{{ q.answer_id }}" aria-pressed="{{ 'true' if q.is_doubtful else 'false' }}">{{ "★ Ditandai ragu-ragu" if q.is_doubtful else "☆ Tandai ragu-ragu" }}</button>
       </div>{% endfor %}

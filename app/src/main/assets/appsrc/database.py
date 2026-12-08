@@ -1,6 +1,9 @@
+import json
 import os
 import sqlite3
 from pathlib import Path
+
+from textclean import clean
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("CAT_DB_PATH", BASE_DIR / "data" / "cat_bkd.db"))
@@ -11,6 +14,40 @@ def get_db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
+
+
+def clean_question_metadata(conn):
+    """Buang penanda generator ([Set #N], [BatchN #N], 'modul #N') dari soal
+    yang sudah ada di database. Aman dijalankan berulang kali."""
+    changed = 0
+    rows = conn.execute(
+        "SELECT id, question, options, explanation FROM questions"
+    ).fetchall()
+    for row in rows:
+        question = clean(row["question"])
+        explanation = clean(row["explanation"])
+        try:
+            options = json.loads(row["options"])
+            for option in options:
+                option["text"] = clean(option.get("text", ""))
+            options_json = json.dumps(options, ensure_ascii=False)
+        except (TypeError, ValueError):
+            options_json = row["options"]
+
+        # bandingkan setelah dinormalisasi agar format JSON lama tidak memicu update
+        try:
+            same_options = json.loads(options_json) == json.loads(row["options"])
+        except (TypeError, ValueError):
+            same_options = True
+        if (question == row["question"] and explanation == row["explanation"]
+                and same_options):
+            continue
+        conn.execute(
+            "UPDATE questions SET question=?, options=?, explanation=? WHERE id=?",
+            (question, options_json, explanation, row["id"])
+        )
+        changed += 1
+    return changed
 
 def init_db():
     conn = get_db()
@@ -73,9 +110,12 @@ def init_db():
             ADD COLUMN is_doubtful INTEGER DEFAULT 0
         """)
 
+    cleaned = clean_question_metadata(conn)
+
     conn.commit()
     conn.close()
     print("DATABASE SIAP!")
+    print(f"Pembersihan metadata soal: {cleaned} soal dirapikan")
     print("Migrasi status ragu-ragu: OK")
 
 if __name__ == "__main__":

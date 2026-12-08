@@ -1,26 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, jsonify
 from database import get_db, init_db
+from textclean import clean as clean_text
 from datetime import datetime
 import json
 import random
 import re
 import time
-
-
-def clean_set_tags(value):
-    if isinstance(value, str):
-        return re.sub(
-            r"\[Set\s*#\s*\d+\]\s*",
-            "",
-            value,
-            flags=re.IGNORECASE
-        ).strip()
-    if isinstance(value, dict):
-        return {k: clean_set_tags(v) for k, v in value.items()}
-    if isinstance(value, list):
-        return [clean_set_tags(v) for v in value]
-    return value
-
 
 app = Flask(__name__)
 app.secret_key = "cat-cpns-local-secret"
@@ -37,6 +22,9 @@ from belajar_bp import belajar_bp
 app.register_blueprint(belajar_bp)
 
 
+app.jinja_env.filters["clean"] = clean_text
+
+
 @app.after_request
 def no_cache(resp):
     resp.headers["Cache-Control"] = "no-store"
@@ -44,6 +32,18 @@ def no_cache(resp):
 
 FULL_COUNTS = {"TWK": 30, "TIU": 35, "TKP": 45}
 PASSING = {"TWK": 65, "TIU": 80, "TKP": 166}
+
+
+def tkp_score_map(correct_answer, options):
+    """Peta skor TKP {kunci: skor}. Utama: JSON di kolom correct_answer
+    (mis. {"A":5,"B":3,...}); cadangan: field 'score' di tiap opsi."""
+    try:
+        data = json.loads(correct_answer)
+        if isinstance(data, dict):
+            return {str(k): int(v) for k, v in data.items()}
+    except (TypeError, ValueError):
+        pass
+    return {o["key"]: int(o.get("score", 0)) for o in options}
 
 def get_available():
     conn = get_db()
@@ -262,8 +262,7 @@ def exam(session_id):
     questions = []
     for row in rows:
         item = dict(row)
-        item = clean_set_tags(item)
-        item["options"] = clean_set_tags(json.loads(item["options"]))
+        item["options"] = json.loads(item["options"])
         questions.append(item)
 
     if session["mode"] == "SKD Penuh":
@@ -363,10 +362,9 @@ def finish(session_id):
                     score = 5
             elif row["category"] == "TKP":
                 options = json.loads(row["options"])
-                for option in options:
-                    if option["key"] == selected:
-                        score = int(option.get("score", 0))
-                        break
+                score = tkp_score_map(
+                    row["correct_answer"], options
+                ).get(selected, 0)
 
         scores[row["category"]] += score
 
@@ -433,8 +431,14 @@ def result(session_id):
     questions = []
     for row in rows:
         item = dict(row)
-        item = clean_set_tags(item)
-        item["options"] = clean_set_tags(json.loads(item["options"]))
+        item["options"] = json.loads(item["options"])
+        if item["category"] == "TKP":
+            smap = tkp_score_map(item["correct_answer"], item["options"])
+            item["best_key"] = max(smap, key=smap.get) if smap else ""
+            for option in item["options"]:
+                option["score"] = smap.get(option["key"], 0)
+        else:
+            item["best_key"] = item["correct_answer"]
         questions.append(item)
 
     passed = (

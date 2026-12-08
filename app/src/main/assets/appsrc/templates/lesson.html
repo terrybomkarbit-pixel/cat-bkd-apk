@@ -15,10 +15,10 @@
 {% for item in module.lessons %}
 <article class="lesson-card"><div class="lesson-number">{{ "%02d"|format(loop.index) }}</div><div class="lesson-content">
 <div class="lesson-meta"><span>{{ module.category }}</span>{% if item.difficulty %}<span>{{ item.difficulty }}</span>{% endif %}</div>
-<h3>Konsep dari soal {{ loop.index }}</h3><p class="lesson-question">{{ item.question }}</p>
-<div class="lesson-explanation"><b>Inti pembahasan</b><p>{{ item.explanation or "Belum ada pembahasan untuk soal ini." }}</p></div>
+<h3>Konsep dari soal {{ loop.index }}</h3><p class="lesson-question">{{ item.question|clean }}</p>
+<div class="lesson-explanation"><b>Inti pembahasan</b><p>{{ (item.explanation or "Belum ada pembahasan untuk soal ini.")|clean }}</p></div>
 <details class="lesson-check"><summary>Lihat opsi dan kunci jawaban</summary>
-{% for key, value in item.options.items() %}<div class="lesson-option {% if key == item.answer %}is-answer{% endif %}"><b>{{ key }}.</b> {{ value }}{% if key == item.answer %}<span>✓ Kunci</span>{% endif %}</div>{% endfor %}
+{% for key, value in item.options.items() %}<div class="lesson-option {% if key == item.answer %}is-answer{% endif %}"><b>{{ key }}.</b> {{ value|clean }}{% if key == item.answer %}<span>✓ Kunci</span>{% endif %}</div>{% endfor %}
 </details></div></article>
 {% endfor %}</section>
 <div class="lesson-footer"><a class="btn-secondary" href="/modul">← Pilih modul lain</a><a class="btn-primary" href="/">Mulai latihan soal →</a></div>

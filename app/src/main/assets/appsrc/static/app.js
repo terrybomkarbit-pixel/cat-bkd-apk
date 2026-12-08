@@ -3,7 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cards.length) return;
 
     let current = 0;
-    let remaining = window.CAT_CONFIG.duration;
+    // Timer berbasis waktu nyata (tidak melambat saat app di background)
+    const deadline = Date.now() + window.CAT_CONFIG.duration * 1000;
+    let finished = false;
     let saving = 0;
 
     const timer = document.getElementById("timer");
@@ -46,6 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
         buttons.forEach((btn, i) => {
             btn.classList.toggle("active", i === current);
         });
+
+        window.scrollTo({top: 0, left: 0, behavior: "instant"});
 
         document.getElementById("previous").disabled = current === 0;
         document.getElementById("next").disabled =
@@ -150,6 +154,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     function updateTimer() {
+        if (finished) return;
+        const remaining = Math.max(
+            0, Math.ceil((deadline - Date.now()) / 1000)
+        );
         const h = Math.floor(remaining / 3600);
         const m = Math.floor((remaining % 3600) / 60);
         const s = remaining % 60;
@@ -162,11 +170,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (remaining <= 0) {
-            document.getElementById("finish-form").submit();
-            return;
+            finished = true;
+            clearInterval(tick);
+            const form = document.getElementById("finish-form");
+            const submitNow = () => form.submit();
+            if (saving > 0) {
+                const wait = setInterval(() => {
+                    if (saving === 0) { clearInterval(wait); submitNow(); }
+                }, 200);
+            } else {
+                submitNow();
+            }
         }
-
-        remaining--;
     }
 
     document.getElementById("finish-form").addEventListener(
@@ -191,6 +206,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showQuestion(0);
     updateStats();
+    const tick = setInterval(updateTimer, 1000);
     updateTimer();
-    setInterval(updateTimer, 1000);
 });
