@@ -6,6 +6,22 @@ import random
 import re
 import time
 
+
+def clean_set_tags(value):
+    if isinstance(value, str):
+        return re.sub(
+            r"\[Set\s*#\s*\d+\]\s*",
+            "",
+            value,
+            flags=re.IGNORECASE
+        ).strip()
+    if isinstance(value, dict):
+        return {k: clean_set_tags(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [clean_set_tags(v) for v in value]
+    return value
+
+
 app = Flask(__name__)
 app.secret_key = "cat-cpns-local-secret"
 
@@ -246,7 +262,8 @@ def exam(session_id):
     questions = []
     for row in rows:
         item = dict(row)
-        item["options"] = json.loads(item["options"])
+        item = clean_set_tags(item)
+        item["options"] = clean_set_tags(json.loads(item["options"]))
         questions.append(item)
 
     if session["mode"] == "SKD Penuh":
@@ -416,7 +433,8 @@ def result(session_id):
     questions = []
     for row in rows:
         item = dict(row)
-        item["options"] = json.loads(item["options"])
+        item = clean_set_tags(item)
+        item["options"] = clean_set_tags(json.loads(item["options"]))
         questions.append(item)
 
     passed = (
